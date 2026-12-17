@@ -39,10 +39,10 @@ extension:
   # Health settings
   health:
     bind_address: ":{{ index .Values.usablePorts 2 }}"
-  # pprof settings. pprof is disabled by default ("0"); set a bind address
-  # (e.g. "127.0.0.1:9090") to enable it for debugging.
+  # pprof settings. Binds to 127.0.0.1 on usablePorts index 3, disabled if that
+  # port is 0 (default). Set "0" to always disable pprof.
   pprof:
-    bind_address: "0"
+    bind_address: '{{ $port := index .Values.usablePorts 3 | toString }}{{ if eq $port "0" }}0{{ else }}127.0.0.1:{{ $port }}{{ end }}'
   # Heartbeat settings
   heartbeat:
     renew_interval: 30s
@@ -204,3 +204,4 @@ usablePorts:
 - 8080  # metrics
 - 10250 # webhook server
 - 8081  # healthcheck
+- 0     # pprof (0 = disabled)

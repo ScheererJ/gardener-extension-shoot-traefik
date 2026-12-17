@@ -49,7 +49,7 @@ spec:
             - manager
             - --extension-name={{ .Values.extension.name }}
             - --metrics-bind-address={{ tpl .Values.extension.metrics.bind_address . }}
-            - --pprof-bind-address={{ .Values.extension.pprof.bind_address }}
+            - --pprof-bind-address={{ tpl .Values.extension.pprof.bind_address . }}
             - --health-probe-bind-address={{ tpl .Values.extension.health.bind_address . }}
             - --heartbeat-renew-interval={{ .Values.extension.heartbeat.renew_interval }}
             - --heartbeat-namespace={{ .Release.Namespace }}
